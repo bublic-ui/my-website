@@ -1,0 +1,17 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Выбор оплаты{% endblock %}
+
+{% block content %}
+<h2>Выберите способ оплаты</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="pay_now">Перейти к оплате</button>
+    <button type="submit" name="pay_later">Оплатить позже</button>
+</form>
+
+<!-- Кнопка для перехода к оплате -->
+<a href="{% if registration.id %}{% url 'payment' registration.id %}{% else %}#{% endif %}" class="btn btn-success">Перейти к оплате</a>
+
+{% endblock %}

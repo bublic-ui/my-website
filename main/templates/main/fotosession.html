@@ -1,0 +1,211 @@
+
+
+{% extends 'main/layout.html' %}
+{% load static %}
+
+
+{% block title %}Fotosession{% endblock %}
+
+{% block content %}
+
+
+<!-- Баннер-->
+<section id="fotosession-banner" class="hero-section text-white text-center d-flex align-items-center justify-content-center" style="background: url('{% static 'images/IMG_7085.jpg' %}') no-repeat center center; background-size: cover; height: 100vh;" data-aos="fade-up">
+  <div class="container">
+    <h1 class="display-3 fw-bold mb-3" data-aos="fade-up">Фото и Видео съёмка</h1>
+    <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">Запечатлей лучшие моменты жизни с профессионалами</p>
+    <a href="#packages" class="btn btn-glow" data-aos="fade-up" data-aos-delay="400">Записаться</a>
+  </div>
+</section>
+
+<!-- Галлерея -->
+<section id="gallery" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5" data-aos="fade-up">Галерея</h2>
+    <div class="gallery-wrapper d-flex overflow-auto gap-3 px-2" style="scroll-snap-type: x mandatory;">
+      
+      <a href="{% static 'images/IMG_70135.jpg' %}" data-lightbox="gallery">
+        <img src="{% static 'images/IMG_70135.jpg' %}" class="gallery-image" alt="Gallery Image 1">
+      </a>
+
+      <a href="{% static 'images/IMG_5052.jpg' %}" data-lightbox="gallery">
+        <img src="{% static 'images/IMG_5052.jpg' %}" class="gallery-image" alt="Gallery Image 2">
+      </a>
+
+      <a href="{% static 'images/IMG_5798.jpg' %}" data-lightbox="gallery">
+        <img src="{% static 'images/IMG_5798.jpg' %}" class="gallery-image" alt="Gallery Image 3">
+      </a>
+
+      <a href="{% static 'images/IMG_7085.jpg' %}" data-lightbox="gallery">
+        <img src="{% static 'images/IMG_7085.jpg' %}" class="gallery-image" alt="Gallery Image 4">
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="packages" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5" data-aos="fade-up">Доступные пакеты</h2>
+
+    <!-- Пакет 1 -->
+    <div class="row align-items-center mb-5 package" data-aos="fade-up">
+      <div class="col-md-6">
+        <img src="{% static 'images/IMG_5052.jpg' %}" class="img-fluid rounded shadow" alt="Package 1">
+      </div>
+      <div class="col-md-6">
+        <h3>Пакет "Базовый"</h3>
+        <p>1 час съёмки, 20 обработанных фото, онлайн-галерея</p>
+      </div>
+    </div>
+
+    <!-- Пакет 2 -->
+    <div class="row align-items-center flex-md-row-reverse mb-5 package" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-md-6">
+        <img src="{% static 'images/IMG_70135.jpg' %}" class="img-fluid rounded shadow" alt="Package 2">
+      </div>
+      <div class="col-md-6">
+        <h3>Пакет "Love Story"</h3>
+        <p>2 часа съёмки, 40 фото, короткий ролик</p>
+      </div>
+    </div>
+
+    <!-- Пакет 3 -->
+    <div class="row align-items-center mb-5 package" data-aos="fade-up" data-aos-delay="200">
+      <div class="col-md-6">
+        <img src="{% static 'images/IMG_5798.jpg' %}" class="img-fluid rounded shadow" alt="Package 3">
+      </div>
+      <div class="col-md-6">
+        <h3>Пакет "Premium"</h3>
+        <p>4 часа, фотокнига, клип, все фото в обработке</p>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <div class="text-center mb-4">
+        <button id="bookingButton" class="btn btn-pink btn-lg glow">Записаться на фотосессию</button>
+      </div>
+    
+     <!-- Календарь -->
+<div id="calendarContainer" class="d-none fade mb-3">
+  <label for="bookingDate" class="form-label">Выберите дату:</label>
+  <input type="date" id="bookingDate" class="form-control" />
+</div>
+
+<!-- Форма -->
+<div id="registrationForm" class="d-none fade">
+  <h4>Форма Регистрации</h4>
+  <form method="post" action="{% url 'registration' %}">
+    {% csrf_token %}
+    <div class="mb-3">
+      <input type="text" name="name" class="form-control" placeholder="Ваше имя" required />
+    </div>
+    <div class="mb-3">
+      <input type="tel" name="phone" class="form-control" placeholder="Ваш номер телефона" required />
+    </div>
+    <button type="submit" class="btn btn-success">Перейти к оплате</button>
+  </form>
+</div>
+
+
+<!-- Контейнер 5: Обратная связь (Pinterest / Instagram Style) -->
+<div id="contactContainer" class="container py-5" style="background-color: #fefefe; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);" data-aos="fade-up">
+  <h3 class="text-center mb-4" style="font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #333;">
+    Остались вопросы? Напиши мне 💌
+  </h3>
+
+  <div class="row justify-content-center">
+    <!-- Соцсети -->
+    <div class="col-md-4 text-center mb-4">
+      <a href="https://t.me/onlyeliz" target="_blank" class="btn btn-outline-secondary me-2 shadow-sm rounded-pill px-4 py-2" style="font-weight: 500;">
+        <i class="bi bi-telegram me-1"></i> Telegram
+      </a>
+      <a href="https://instagram.com/onlyeliz" target="_blank" class="btn btn-outline-secondary shadow-sm rounded-pill px-4 py-2" style="font-weight: 500;">
+        <i class="bi bi-instagram me-1"></i> Instagram
+      </a>
+    </div>
+
+    <!-- Форма -->
+    <div class="col-md-6">
+      <form>
+        <div class="mb-3">
+          <label for="userName" class="form-label">Имя</label>
+          <input type="text" class="form-control shadow-sm rounded" id="userName" placeholder="Ваше имя">
+        </div>
+        <div class="mb-3">
+          <label for="userMessage" class="form-label">Сообщение</label>
+          <textarea class="form-control shadow-sm rounded" id="userMessage" rows="4" placeholder="Ваше сообщение..." style="resize: none;"></textarea>
+        </div>
+        <div class="text-end">
+          <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 shadow-sm">Отправить 💌</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- <h1>Fotosession</h1>
+
+
+<body>
+  <h1>Форма регистрации</h1>
+  <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Зарегистрироваться</button>
+  </form>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+<button class="button" onclick="window.history.back()">Назад</button>
+<style>
+     .button {
+       display: inline-block;
+       padding: 10px 20px;
+       background-color: #4CAF50; /* Цвет фона */
+       color: white; /* Цвет текста */
+       text-align: center;
+       text-decoration: none; /* Убирает подчеркивание */
+       border-radius: 5px; /* Скругленные углы */
+       font-size: 16px;
+     }
+   
+     .button:hover {
+       background-color: #e40808; /* Цвет фона при наведении */
+     }
+   </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+ -->
+
+
+
+
+
+
+
+
+{% endblock %}
+
+

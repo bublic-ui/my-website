@@ -1,0 +1,54 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Оплата заказа{% endblock %}
+
+{% block countent %}
+<h2>Оплата для {{ registration.client_first_name }} {{ registration.client_last_name }}</h2>
+<p>Email: {{ registration.client_email }}</p>
+
+<p>Оплата через Apple Pay / Google Pay</p>
+
+<!-- Виджет JavaScript -->
+<script id="widget-wfp-script" language="javascript" type="text/javascript"
+        src="https://secure.wayforpay.com/server/pay-widget.js"></script>
+
+<script type="text/javascript">
+    var wayforpay = new Wayforpay();
+
+    var pay = function () {
+        wayforpay.run({
+            requestType: "VERIFY",
+            straightWidget: true,
+            merchantAccount: "{{ merchant_account }}",
+            merchantDomainName: "{{ merchant_domain_name }}",
+            authorizationType: "SimpleSignature",
+            merchantSignature: "{{ merchant_signature }}",
+            orderReference: "{{ order_reference }}",
+            orderDate: "{{ order_date }}",
+            amount: "{{ amount }}",
+            currency: "{{ currency }}",
+            productName: ["Предоплата за фотосессию"],
+            productPrice: ["{{ amount }}"],
+            productCount: ["1"],
+            clientFirstName: "{{ client_name }}",
+            clientEmail: "{{ client_email }}",
+            clientPhone: "{{ client_phone }}",
+            language: "UA"
+        },
+        function (response) {
+            console.log("✔ Оплата прошла:", response);
+        },
+        function (response) {
+            console.log("✘ Оплата отклонена:", response);
+        },
+        function (response) {
+            console.log("… Ожидается оплата:", response);
+        });
+    }
+</script>
+
+<!-- Кнопка -->
+<button type="button" onclick="pay();" class="btn btn-success" style="padding: 10px 20px; font-size: 18px;">
+    Оплатить 100 zł
+</button>
+{% endblock %}

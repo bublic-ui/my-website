@@ -1,0 +1,30 @@
+
+{% extends 'main/layout.html' %}
+
+
+{% block title %} Про нас {% endblock %}
+
+{% block countent %}
+     <h1>Про нас</h1>
+     <button class="button" onclick="window.history.back()">Назад</button>
+     <style>
+          .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50; /* Цвет фона */
+            color: white; /* Цвет текста */
+            text-align: center;
+            text-decoration: none; /* Убирает подчеркивание */
+            border-radius: 5px; /* Скругленные углы */
+            font-size: 16px;
+          }
+        
+          .button:hover {
+            background-color: #e40808; /* Цвет фона при наведении */
+          }
+        </style>
+
+     <p>Про нас</p>
+
+     
+{% endblock %}
